@@ -1,0 +1,259 @@
+local Players = game:GetService("Players")
+local Lighting = game:GetService("Lighting")
+local SoundService = game:GetService("SoundService")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local rootPart = character:WaitForChild("HumanoidRootPart")
+local humanoid = character:WaitForChild("Humanoid")
+local camera = workspace.CurrentCamera
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "Sl00vv_UltimateMenu"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+local toggleButton = Instance.new("TextButton")
+toggleButton.Size = UDim2.new(0, 130, 0, 40)
+toggleButton.Position = UDim2.new(0, 20, 0.5, -20)
+toggleButton.Text = "OPEN MENU"
+toggleButton.TextSize = 16
+toggleButton.Font = Enum.Font.Code
+toggleButton.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+toggleButton.TextColor3 = Color3.fromRGB(0, 255, 150)
+toggleButton.BorderSizePixel = 0
+toggleButton.Parent = screenGui
+
+local toggleCorner = Instance.new("UICorner")
+toggleCorner.CornerRadius = UDim.new(0, 6)
+toggleCorner.Parent = toggleButton
+
+local toggleStroke = Instance.new("UIStroke")
+toggleStroke.Color = Color3.fromRGB(0, 255, 150)
+toggleStroke.Thickness = 1.5
+toggleStroke.Parent = toggleButton
+
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 360, 0, 550)
+mainFrame.Position = UDim2.new(0.5, -180, 0.5, -275)
+mainFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+mainFrame.BackgroundTransparency = 0.15
+mainFrame.BorderSizePixel = 0
+mainFrame.Visible = false
+mainFrame.Parent = screenGui
+
+local frameCorner = Instance.new("UICorner")
+frameCorner.CornerRadius = UDim.new(0, 10)
+frameCorner.Parent = mainFrame
+
+local frameStroke = Instance.new("UIStroke")
+frameStroke.Color = Color3.fromRGB(255, 0, 50)
+frameStroke.Thickness = 2
+frameStroke.Parent = mainFrame
+
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Size = UDim2.new(1, -40, 0, 40)
+titleLabel.Position = UDim2.new(0, 15, 0, 5)
+titleLabel.Text = "haker777 :> v4 Premium"
+titleLabel.TextSize = 18
+titleLabel.Font = Enum.Font.Code
+titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+titleLabel.BackgroundTransparency = 1
+titleLabel.Parent = mainFrame
+
+local closeButton = Instance.new("TextButton")
+closeButton.Size = UDim2.new(0, 30, 0, 30)
+closeButton.Position = UDim2.new(1, -40, 0, 10)
+closeButton.Text = "X"
+closeButton.TextSize = 16
+closeButton.Font = Enum.Font.SourceSansBold
+closeButton.BackgroundColor3 = Color3.fromRGB(255, 0, 50)
+closeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeButton.BorderSizePixel = 0
+closeButton.Parent = mainFrame
+
+local closeCorner = Instance.new("UICorner")
+closeCorner.CornerRadius = UDim.new(0, 5)
+closeCorner.Parent = closeButton
+
+local scrollingFrame = Instance.new("ScrollingFrame")
+scrollingFrame.Size = UDim2.new(1, -20, 1, -95)
+scrollingFrame.Position = UDim2.new(0, 10, 0, 50)
+scrollingFrame.BackgroundTransparency = 1
+scrollingFrame.BorderSizePixel = 0
+scrollingFrame.ScrollBarThickness = 4
+scrollingFrame.ScrollBarImageColor3 = Color3.fromRGB(255, 0, 50)
+scrollingFrame.Parent = mainFrame
+
+local uiListLayout = Instance.new("UIListLayout")
+uiListLayout.Padding = UDim.new(0, 10)
+uiListLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+uiListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+uiListLayout.Parent = scrollingFrame
+
+local function createMenuButton(text, order, color)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(0, 310, 0, 42)
+    btn.Text = text
+    btn.TextSize = 16
+    btn.Font = Enum.Font.Code
+    btn.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+    btn.TextColor3 = color
+    btn.BorderSizePixel = 0
+    btn.LayoutOrder = order
+    btn.Parent = scrollingFrame
+    
+    local btnCorner = Instance.new("UICorner")
+    btnCorner.CornerRadius = UDim.new(0, 6)
+    btnCorner.Parent = btn
+    
+    local btnStroke = Instance.new("UIStroke")
+    btnStroke.Color = color
+    btnStroke.Thickness = 1
+    btnStroke.Parent = btn
+    
+    return btn
+end
+
+local banButton = createMenuButton("첫번째 BAN", 1, Color3.fromRGB(255, 0, 50))
+local overlayButton = createMenuButton("Character Overlay", 2, Color3.fromRGB(0, 255, 150))
+local musicButton = createMenuButton("Play Music (Raining Tacos)", 3, Color3.fromRGB(0, 150, 255))
+local redButton = createMenuButton("Red Character", 4, Color3.fromRGB(255, 80, 0))
+local glitchButton = createMenuButton("Glitch & Camera Shake", 5, Color3.fromRGB(200, 0, 255))
+local ragdollButton = createMenuButton("Freeze & Ragdoll Chaos", 6, Color3.fromRGB(255, 200, 0))
+local rainButton = createMenuButton("Clone Rain & Explosion", 7, Color3.fromRGB(255, 255, 255))
+local jumpScareButton = createMenuButton("JUMP SCARE!", 8, Color3.fromRGB(130, 0, 255))
+
+local creditLabel = Instance.new("TextLabel")
+creditLabel.Size = UDim2.new(1, 0, 0, 35)
+creditLabel.Position = UDim2.new(0, 0, 1, -40)
+creditLabel.Text = "Made by jiho"
+creditLabel.TextSize = 15
+creditLabel.Font = Enum.Font.Code
+creditLabel.TextColor3 = Color3.fromRGB(150, 150, 150)
+creditLabel.BackgroundTransparency = 1
+creditLabel.Parent = mainFrame
+
+local currentSound = nil
+local soundPitch = 1
+
+player.CharacterAdded:Connect(function(newCharacter)
+    character = newCharacter
+    rootPart = character:WaitForChild("HumanoidRootPart")
+    humanoid = character:WaitForChild("Humanoid")
+end)
+
+toggleButton.MouseButton1Click:Connect(function()
+    mainFrame.Visible = not mainFrame.Visible
+    toggleButton.Text = mainFrame.Visible and "CLOSE MENU" or "OPEN MENU"
+    toggleButton.TextColor3 = mainFrame.Visible and Color3.fromRGB(255, 0, 50) or Color3.fromRGB(0, 255, 150)
+    toggleStroke.Color = mainFrame.Visible and Color3.fromRGB(255, 0, 50) or Color3.fromRGB(0, 255, 150)
+end)
+
+closeButton.MouseButton1Click:Connect(function()
+    mainFrame.Visible = false
+    toggleButton.Text = "OPEN MENU"
+    toggleButton.TextColor3 = Color3.fromRGB(0, 255, 150)
+    toggleStroke.Color = Color3.fromRGB(0, 255, 150)
+end)
+
+banButton.MouseButton1Click:Connect(function()
+    screenGui:ClearAllChildren()
+    local msgLabel = Instance.new("TextLabel")
+    msgLabel.Size = UDim2.new(1, 0, 1, 0)
+    msgLabel.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    msgLabel.Text = "your ban haker777 :> 123445678900"
+    msgLabel.TextColor3 = Color3.fromRGB(255, 0, 50)
+    msgLabel.TextSize = 50
+    msgLabel.Font = Enum.Font.SourceSansBold
+    msgLabel.Parent = screenGui
+
+    local bodyVelocity = Instance.new("BodyVelocity")
+    bodyVelocity.Velocity = Vector3.new(0, 80, 0)
+    bodyVelocity.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+    bodyVelocity.Parent = rootPart
+    humanoid.PlatformStand = true
+
+    for _, child in pairs(Lighting:GetChildren()) do
+        if child:IsA("Sky") then child:Destroy() end
+    end
+    local hackerSky = Instance.new("Sky")
+    local id = "rbxassetid://10134842183"
+    hackerSky.SkyboxBk = id hackerSky.SkyboxDn = id hackerSky.SkyboxFt = id
+    hackerSky.SkyboxLf = id hackerSky.SkyboxRt = id hackerSky.SkyboxUp = id
+    hackerSky.CelestialBodiesShown = false
+    hackerSky.Parent = Lighting
+    Lighting.Ambient = Color3.fromRGB(255, 0, 0)
+    Lighting.OutdoorAmbient = Color3.fromRGB(50, 0, 0)
+
+    task.wait(4)
+    player:Kick("your ban haker777 :> 123445678900")
+end)
+
+overlayButton.MouseButton1Click:Connect(function()
+    local userId = player.UserId
+    local content, isReady = Players:GetUserThumbnailAsync(userId, Enum.ThumbnailType.AvatarThumbnail, Enum.ThumbnailSize.Size420x420)
+    local overlayGui = Instance.new("ScreenGui")
+    overlayGui.Name = "CharacterOverlayGui"
+    overlayGui.Parent = player:WaitForChild("PlayerGui")
+    local imgLabel = Instance.new("ImageLabel")
+    imgLabel.Size = UDim2.new(1, 0, 1, 0)
+    imgLabel.BackgroundTransparency = 1
+    imgLabel.Image = content
+    imgLabel.Parent = overlayGui
+end)
+
+musicButton.MouseButton1Click:Connect(function()
+    if currentSound then
+        soundPitch = soundPitch + 0.5
+        currentSound.Pitch = soundPitch
+    else
+        local sound = Instance.new("Sound")
+        sound.SoundId = "rbxassetid://142376088"
+        sound.Volume = 1
+        sound.Looped = true
+        sound.Parent = SoundService
+        sound:Play()
+        currentSound = sound
+    end
+end)
+
+redButton.MouseButton1Click:Connect(function()
+    if not character then return end
+    for _, part in pairs(character:GetDescendants()) do
+        if part:IsA("BasePart") then
+            part.Color = Color3.fromRGB(255, 0, 50)
+        elseif part:IsA("MeshPart") then
+            part.TextureID = ""
+            part.Color = Color3.fromRGB(255, 0, 50)
+        elseif part:IsA("Shirt") or part:IsA("Pants") or part:IsA("CharacterMesh") or part:IsA("ShirtGraphic") then
+            part:Destroy()
+        end
+    end
+end)
+
+glitchButton.MouseButton1Click:Connect(function()
+    local glitchFrame = Instance.new("Frame")
+    glitchFrame.Size = UDim2.new(1, 0, 1, 0)
+    glitchFrame.BackgroundTransparency = 0.5
+    glitchFrame.Parent = screenGui
+    
+    task.spawn(function()
+        for i = 1, 100 do
+            glitchFrame.BackgroundColor3 = Color3.fromRGB(math.random(0,255), math.random(0,255), math.random(0,255))
+            local shake = Vector3.new(math.random(-3, 3), math.random(-3, 3), math.random(-3, 3))
+            camera.CFrame = camera.CFrame * CFrame.new(shake)
+            task.wait(0.04)
+        end
+        glitchFrame:Destroy()
+    end)
+end)
+
+ragdollButton.MouseButton1Click:Connect(function()
+    humanoid.PlatformStand = true
+    for _, part in pairs(character:GetChildren()) do
+        if part:IsA("BasePart") and part.Name ~= "HumanoidRootPart" then
+            part.Velocity = Vector3.new(math.random(-60, 60), math.random(30, 60), math.random(-60, 60))
+            part.RotVelocity = Vector3.new(math.random(-15, 15), math.random(-15, 15), math.random(-15, 15))
